@@ -4,80 +4,129 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#43334c">
-<title>Belajar Hanyu · Kartu Kosakata & Radikal</title>
+<title>Hanyu Jiaocheng · Kartu Kosakata & Radikal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3l14 9-14 9V3z"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
 <header>
-  <h1><span class="han" lang="zh-Hans">汉语</span> Belajar Hanyu</h1>
-  <p id="info">Memuat…</p>
+  <div class="bar-top">
+    <a class="brand" href="./"><span class="han" lang="zh-Hans">汉语教程</span> Fun Cards 翻卡</a>
+    <button id="burger" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg class="ic ic-menu"><use href="#i-menu"/></svg><svg class="ic ic-x"><use href="#i-x"/></svg></button>
+  </div>
+  <nav class="tabs" id="menu" aria-label="Menu utama">
+    <div class="ng">
+      <button class="nbtn" aria-haspopup="true" aria-expanded="false"><span>Kosakata <small lang="zh-Hans">生词</small></span><svg class="ic"><use href="#i-down"/></svg></button>
+      <div class="nsub">
+        <button data-mode="vocab"><b>Flashcard</b><small lang="zh-Hans">生词 + 补充生词 · kosakata dan kata tambahan</small></button>
+        <button data-mode="cl"><b>Kata Penggolong</b><small lang="zh-Hans">量词 · cari penggolong menurut benda</small></button>
+      </div>
+    </div>
+    <div class="ng">
+      <button class="nbtn" aria-haspopup="true" aria-expanded="false"><span>Radikal <small lang="zh-Hans">部首</small></span><svg class="ic"><use href="#i-down"/></svg></button>
+      <div class="nsub">
+        <button data-mode="rad"><b>Flashcard Radikal</b><small lang="zh-Hans">部首 · kartu 56 radikal</small></button>
+        <button data-mode="group"><b>Kelompok Radikal</b><small lang="zh-Hans">部首组 · aksara per radikal</small></button>
+      </div>
+    </div>
+    <div class="ng">
+      <button class="nbtn" data-mode="gram"><span>Tata Bahasa <small lang="zh-Hans">语法</small></span></button>
+    </div>
+  </nav>
 </header>
-<nav class="tabs" role="tablist" aria-label="Mode belajar">
-  <button role="tab" data-mode="vocab" aria-selected="true">Kosakata</button>
-  <button role="tab" data-mode="rad" aria-selected="false">Radikal</button>
-  <button role="tab" data-mode="group" aria-selected="false">Per Radikal</button>
-  <button role="tab" data-mode="gram" aria-selected="false">Tata Bahasa</button>
-</nav>
+<p id="info">Memuat…</p>
 
 <main id="viewCards">
-  <div class="bar">
-    <button id="btnSearch" class="chip" data-only="vocab">🔍 Cari</button>
-    <button id="btnPick" class="chip" data-only="vocab">Bab ▾</button>
-    <button class="chip" data-opt="hp" aria-pressed="false">Sembunyikan pinyin</button>
-    <button class="chip" data-opt="ha" aria-pressed="false">Sembunyikan arti</button>
-    <button class="chip" data-opt="shuf" aria-pressed="false">Acak</button>
-    <button class="chip" data-opt="hard" aria-pressed="false">Hanya yang sulit</button>
+  <div class="side">
+    <div class="sbarw">
+      <input id="q2" class="search" type="search" placeholder="Cari: 你好, nihao, halo…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Cari">
+      <ul id="sres" class="results dd" hidden></ul>
+    </div>
+    <div class="bar">
+      <button id="btnPick" class="chip" data-only="vocab">Bab ▾</button>
+      <button class="chip" data-opt="hp" aria-pressed="false">Sembunyikan pinyin</button>
+      <button class="chip" data-opt="ha" aria-pressed="false">Sembunyikan arti</button>
+      <button class="chip" data-opt="sup" data-only="vocab" aria-pressed="true">Kata tambahan 补充</button>
+      <button class="chip" data-opt="shuf" aria-pressed="false">Acak</button>
+      <button class="chip" data-opt="hard" aria-pressed="false">Hanya yang sulit</button>
+    </div>
+    <div class="actions">
+      <button id="btnAudio"><svg class="ic"><use href="#i-volume"/></svg>Dengar</button>
+      <button id="btnStroke"><svg class="ic"><use href="#i-pencil"/></svg>Guratan</button>
+      <button id="btnHard" data-mark="hard"><svg class="ic"><use href="#i-flag"/></svg>Sulit</button>
+      <button id="btnOk" data-mark="ok"><svg class="ic"><use href="#i-check"/></svg>Hafal</button>
+    </div>
+    <p class="hint a-hint">Ketuk kartu untuk membalik · ← → untuk pindah · geser di layar sentuh</p>
   </div>
-  <div id="card" class="card" tabindex="0" role="button" aria-label="Kartu, tekan untuk membalik">
-    <div class="face front" id="front"></div>
-    <div class="face back" id="back"></div>
+  <div class="stage">
+    <div id="card" class="card" tabindex="0" role="button" aria-label="Kartu, tekan untuk membalik">
+      <div class="face front" id="front"></div>
+      <div class="face back" id="back"></div>
+    </div>
+    <div class="nav">
+      <button id="prev" class="round" aria-label="Sebelumnya"><svg class="ic"><use href="#i-left"/></svg></button>
+      <span id="count">0 / 0</span>
+      <button id="next" class="round" aria-label="Berikutnya"><svg class="ic"><use href="#i-right"/></svg></button>
+    </div>
   </div>
-  <div class="nav">
-    <button id="prev" class="round" aria-label="Sebelumnya">◀</button>
-    <span id="count">0 / 0</span>
-    <button id="next" class="round" aria-label="Berikutnya">▶</button>
-  </div>
-  <div class="actions">
-    <button id="btnAudio">🔊 Dengar</button>
-    <button id="btnStroke">✍ Guratan</button>
-    <button id="btnHard" data-mark="hard">Sulit</button>
-    <button id="btnOk" data-mark="ok">Hafal</button>
-  </div>
-  <p class="hint">Ketuk kartu untuk membalik · ← → untuk pindah · geser di layar sentuh</p>
 </main>
 
 <main id="viewGroup" hidden>
-  <p class="hint">Aksara dari kosakata bab 1–25, dikelompokkan menurut radikalnya. Ketuk radikal untuk membuka daftar, ketuk aksara untuk membuka kartu kata yang memuatnya.</p>
-  <div id="groups" class="groups"></div>
+  <div class="sbarw wide-bar"><input id="gq" class="search" type="search" placeholder="Cari radikal atau aksara: 氵, 说, shui, air…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Cari radikal"></div>
+  <div id="gFams" class="bar"></div>
+  <p class="hint">Aksara dari kosakata bab 1–30, dikelompokkan menurut radikal di dokumen kelas. Ketuk radikal untuk membuka daftar, ketuk aksara untuk membuka kartu kata yang memuatnya.</p>
+  <div id="groups" class="gwrap"></div>
 </main>
 
 <main id="viewGram" hidden>
-  <label class="gsel">Bab <select id="gSel"></select></label>
+  <div class="toolbar">
+    <div class="sbarw"><input id="grq" class="search" type="search" placeholder="Cari tata bahasa: 在, 还是, zài, sedang, kalimat tanya…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Cari tata bahasa"></div>
+    <button id="gBtn" class="chip">Bab 10 ▾</button>
+  </div>
   <div id="gList" class="glist"></div>
-  <button id="gGo" class="primary">Buka kosakata bab ini</button>
+  <button id="gGo" class="primary narrow">Buka kosakata bab ini</button>
   <p class="hint">Penjelasan dan contoh disusun ulang dengan kalimat sendiri berdasarkan poin yufa di <i>Hanyu Jiaocheng</i>. Rujuk buku untuk penjelasan lengkap.</p>
 </main>
+
+<main id="viewCl" hidden>
+  <div class="sbarw wide-bar"><input id="clq" type="search" class="search" placeholder="Cari benda: 书, shu, buku, kopi…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Cari penggolong"></div>
+  <p class="hint">Pola: bilangan + penggolong + benda (三本书, 两杯茶). 一 dibaca yí sebelum nada 4 dan yì sebelum nada 1–3. Untuk 'dua' di depan penggolong dipakai 两. Label Bab menandai penggolong yang ada di kosakata buku.</p>
+  <div id="clList" class="groups"></div>
+</main>
+
+<dialog id="gpick">
+  <h2>Pilih bab</h2>
+  <div id="gChips" class="chips"></div>
+  <p class="hint">Bab yang pudar tidak memiliki bagian tata bahasa di buku.</p>
+  <button id="gClose" class="primary">Tutup</button>
+</dialog>
 
 <dialog id="pick">
   <h2>Pilih bab</h2>
   <div class="quick">
     <button data-q="all">Semua</button>
     <button data-q="h1">H1 (1–15)</button>
-    <button data-q="h2">H2 (16–25)</button>
+    <button data-q="h2">H2 (16–30)</button>
     <button data-q="none">Kosongkan</button>
   </div>
   <div id="chips" class="chips"></div>
   <button id="applyPick" class="primary">Terapkan</button>
-</dialog>
-
-<dialog id="search">
-  <h2>Cari kata</h2>
-  <input id="q" type="search" placeholder="Hanzi, pinyin, atau arti…" autocomplete="off" autocapitalize="off" spellcheck="false">
-  <ul id="results" class="results"></ul>
-  <button id="closeSearch" class="primary">Tutup</button>
 </dialog>
 
 <dialog id="stroke">
@@ -86,7 +135,7 @@
   <button id="closeStroke" class="primary">Tutup</button>
 </dialog>
 
-<footer>Data kosakata mengacu pada <i>Hanyu Jiaocheng</i>. Data guratan: Hanzi Writer / Make Me a Hanzi. Pengelompokan radikal: Make Me a Hanzi.</footer>
+<footer>Data kosakata mengacu pada <i>Hanyu Jiaocheng</i>. Data guratan: Hanzi Writer / Make Me a Hanzi. Pengelompokan radikal mengacu pada dokumen radikal kelas dan Make Me a Hanzi.</footer>
 <script src="js/hanzi-writer.min.js"></script>
 <script src="js/app.js"></script>
 </body>
