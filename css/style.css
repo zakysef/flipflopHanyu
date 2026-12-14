@@ -169,7 +169,7 @@ main{max-width:1180px;padding:16px 20px 8px}
 /* ===== navigasi melayang ===== */
 body{padding-top:84px}
 header{position:fixed;top:12px;left:0;right:0;margin:0 auto;width:min(1100px,calc(100% - 24px));z-index:60;background:var(--grad);color:#fff;border-radius:999px;box-shadow:0 12px 32px rgba(67,51,76,.28);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:7px 12px 7px 24px}
-.bar-top{display:flex;align-items:center;position:relative;z-index:2}
+.bar-top{display:flex;align-items:center;gap:10px;position:relative;z-index:2}
 .brand{color:#fff;text-decoration:none;font:600 1.02rem Poppins,sans-serif;white-space:nowrap}
 .brand .han{font-size:1.45rem;margin-right:6px}
 .burger{display:none;align-items:center;justify-content:center;background:transparent;border:1.5px solid rgba(255,255,255,.7);color:#fff;border-radius:50%;width:42px;height:42px}
@@ -200,6 +200,7 @@ header{position:fixed;top:12px;left:0;right:0;margin:0 auto;width:min(1100px,cal
 @media (max-width:760px){
   body{padding-top:68px}
   header{top:8px;width:calc(100% - 16px);padding:6px 8px 6px 18px}
+  .bar-top{width:100%;justify-content:space-between}
   .burger{display:inline-flex}
   .tabs{position:fixed;inset:0;z-index:1;display:none;flex-direction:column;align-items:stretch;gap:12px;padding:84px 14px 24px;background:rgba(67,51,76,.58);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);overflow:auto}
   header.open .tabs{display:flex;animation:sheetin .22s ease}
